@@ -301,6 +301,10 @@
 		Engine/Build/BatchFiles/GetMSBuildPath.bat
 		Engine/Build/BatchFiles/GetDotnetPath.bat
 
+		<!-- ryugibo FIX: Regist Engine Batch file -->
+		Engine/Build/BatchFiles/RegistEngine.bat
+		<!-- END ryugibo FIX -->
+
 		<!-- Build utilities -->
 		Engine/Build/Windows/cl-filter/cl-filter.exe
 		Engine/Source/ThirdParty/Intel/ISPC/bin/Windows/ispc.exe
