@@ -127,6 +127,11 @@
 		<!-- Shared template resources -->
 		Templates/TemplateResources/...
 
+		<!-- ryugibo FIX: Angelscript Script-Examples -->
+		Script-Examples/...
+		Engine/Plugins/EmmsUI/Script-Examples/...
+		<!-- END ryugibo FIX -->
+
 		<!-- Build files -->
 		Engine/Build/Build.version
 		Engine/Build/Target.cs.template
