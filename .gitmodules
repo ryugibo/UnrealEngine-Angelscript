@@ -1,0 +1,3 @@
+[submodule "Engine/Plugins/EmmsUI"]
+	path = Engine/Plugins/EmmsUI
+	url = https://github.com/ryugibo/EmmsUI
