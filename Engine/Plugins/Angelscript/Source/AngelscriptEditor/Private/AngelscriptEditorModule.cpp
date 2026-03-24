@@ -41,6 +41,7 @@
 
 #include "Editor.h"
 #include "SourceCodeNavigation.h"
+#include "UObject/UObjectIterator.h"
 
 #if PLATFORM_WINDOWS
 #include "Internationalization/Regex.h"
