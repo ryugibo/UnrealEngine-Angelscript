@@ -15,6 +15,7 @@
 #include "Modules/ModuleManager.h"
 #include "PropertyEditorModule.h"
 #include "ActorFactories/ActorFactoryVolume.h"
+#include "Engine/DataAsset.h"
 
 // The new unreal reload system is not yet up to providing for AS reloads (for example, it does not deal well with changing UFunction definitions)
 // However, you can try it out with this CVar and hopefully at some point it can replace the hacked-together mess using the old reloader.
