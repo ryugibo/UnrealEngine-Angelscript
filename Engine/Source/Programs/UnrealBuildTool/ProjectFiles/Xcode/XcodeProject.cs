@@ -1661,7 +1661,10 @@ namespace UnrealBuildTool.XcodeProjectXcconfig
 					{
 						"if [[ -e \\\"${STAGED_DIR}/uecommandline.txt\\\" ]]; then",
 						"  echo \\\"Syncing ${STAGED_DIR}/uecommandline.txt to ${CONFIGURATION_BUILD_DIR}/${CONTENTS_FOLDER_PATH}\\\"",
-						"  cp \\\"${STAGED_DIR}/uecommandline.txt\\\" \\\"${CONFIGURATION_BUILD_DIR}/${CONTENTS_FOLDER_PATH}\\\"",
+						// FIX ryugibo: use rsync because cp fails on Xcode archive symlink paths
+						// "  cp \\\"${STAGED_DIR}/uecommandline.txt\\\" \\\"${CONFIGURATION_BUILD_DIR}/${CONTENTS_FOLDER_PATH}\\\"",
+						"  rsync -a \\\"${STAGED_DIR}/uecommandline.txt\\\" \\\"${CONFIGURATION_BUILD_DIR}/${CONTENTS_FOLDER_PATH}\\\"",
+						// END FIX ryugibo
 						"fi",
 						"UPL_BUILD_DIR=${UE_PROJECT_DIR}/Intermediate/IOS/UPLBuild/",
 						"if [[ -e \\\"${UPL_BUILD_DIR}\\\" ]]; then",
