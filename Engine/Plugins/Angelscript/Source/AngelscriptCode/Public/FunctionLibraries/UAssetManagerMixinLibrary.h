@@ -78,6 +78,7 @@ public:
 	UFUNCTION(ScriptCallable)
 	static int32 ScanPathForPrimaryAssets(UAssetManager* AssetManager, FPrimaryAssetType PrimaryAssetType, const FString& Path, UClass* BaseClass, bool bHasBlueprintClasses, bool bIsEditorOnly = false, bool bForceSynchronousScan = true)
 	{
-		return AssetManager->ScanPathForPrimaryAssets(PrimaryAssetType, Path, BaseClass, bHasBlueprintClasses, bIsEditorOnly, bForceSynchronousScan);
+		FPrimaryAssetTypeInfo InputInfo(PrimaryAssetType, BaseClass, bHasBlueprintClasses, bIsEditorOnly);
+		return AssetManager->ScanPathsForPrimaryAssets(PrimaryAssetType, TArray<FString>{Path}, &InputInfo, bForceSynchronousScan);
 	}
 };
