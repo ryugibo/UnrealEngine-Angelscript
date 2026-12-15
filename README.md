@@ -1,3 +1,12 @@
+> [!WARNING]
+> **Pre-built Installed Builds are no longer distributed in this repository.**
+>
+> Versions are still tracked via [Tags](https://github.com/ryugibo/UnrealEngine-Angelscript/tags), but due to the updated Unreal Engine EULA requirements and this fork becoming public, maintaining and distributing binary Installed Builds is no longer feasible.
+>
+> If you need an Installed Build, please build it directly from source. Use of this source code is governed by the licenses and Unreal Engine EULA in `LICENSE.md` and `LICENSE.txt`.
+
+---
+
 # Unreal Engine Angelscript
 See the [http://angelscript.hazelight.se](http://angelscript.hazelight.se/) website for more documentation.
 
