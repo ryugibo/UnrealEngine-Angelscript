@@ -167,11 +167,17 @@ namespace AutomationTool.Tasks
 					}
 					else if (!pattern.StartsWith("/", StringComparison.Ordinal))
 					{
-						rules.Add(baseDir.FullName + "/" + pattern);
+// FIX ryugibo: Avoid double slashes (e.g. U://...) on drive root paths that break FileFilter matching
+						// rules.Add(baseDir.FullName + "/" + pattern);
+						rules.Add(baseDir.FullName.TrimEnd(System.IO.Path.DirectorySeparatorChar, System.IO.Path.AltDirectorySeparatorChar) + "/" + pattern);
+// END FIX ryugibo
 					}
 					else
 					{
-						rules.Add(baseDir.FullName + pattern);
+// FIX ryugibo: Avoid double slashes (e.g. U://...) on drive root paths that break FileFilter matching
+						// rules.Add(baseDir.FullName + pattern);
+						rules.Add(baseDir.FullName.TrimEnd(System.IO.Path.DirectorySeparatorChar, System.IO.Path.AltDirectorySeparatorChar) + pattern);
+// END FIX ryugibo
 					}
 				}
 			}
