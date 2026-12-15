@@ -167,11 +167,11 @@ namespace AutomationTool.Tasks
 					}
 					else if (!pattern.StartsWith("/", StringComparison.Ordinal))
 					{
-						rules.Add(baseDir.FullName + "/" + pattern);
+						rules.Add(baseDir.FullName.TrimEnd(System.IO.Path.DirectorySeparatorChar, System.IO.Path.AltDirectorySeparatorChar) + "/" + pattern);
 					}
 					else
 					{
-						rules.Add(baseDir.FullName + pattern);
+						rules.Add(baseDir.FullName.TrimEnd(System.IO.Path.DirectorySeparatorChar, System.IO.Path.AltDirectorySeparatorChar) + pattern);
 					}
 				}
 			}
