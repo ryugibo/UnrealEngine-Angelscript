@@ -4161,10 +4161,11 @@ namespace ASAutoCaller
 {
 	using TFunctionPtr = void(*)();
 	using FunctionCallerPtr = void(*)(TFunctionPtr FunctionPtr, void** Parameters, void* ReturnValue);
+	using FunctionRetrieverPtr = void(*)(void*);
 
 	struct FReflectedFunctionPointers
 	{
-		void* FunctionPointerOrRetriever;
+		FunctionRetrieverPtr FunctionPointerOrRetriever;
 		FunctionCallerPtr CallerPtr;
 	};
 }

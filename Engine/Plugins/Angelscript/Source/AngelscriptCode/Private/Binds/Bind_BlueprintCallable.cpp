@@ -64,13 +64,15 @@ void BindBlueprintCallable(
 
 	if (Function->HasAnyFunctionFlags(FUNC_Static))
 	{
-		// Static functions directly have the function pointer in the reflected map
-		FunctionPointers.FunctionPointer = asFUNCTION(FuncInMap->FunctionPointerOrRetriever);
+		// Static functions have a pointer to a retriever function in the map
+		void* RawFuncPtr = nullptr;
+		FuncInMap->FunctionPointerOrRetriever(&RawFuncPtr);
+		FunctionPointers.FunctionPointer = asFUNCTION(RawFuncPtr);
 	}
 	else
 	{
 		// Member methods have a pointer to a retriever function in the map
-		((void(*)(void*))FuncInMap->FunctionPointerOrRetriever)(&FunctionPointers.FunctionPointer);
+		FuncInMap->FunctionPointerOrRetriever(&FunctionPointers.FunctionPointer);
 		FunctionPointers.FunctionPointer.flag = 3;
 	}
 

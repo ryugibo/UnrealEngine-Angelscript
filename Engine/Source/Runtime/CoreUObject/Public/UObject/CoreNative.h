@@ -189,6 +189,13 @@ PRAGMA_DISABLE_DEPRECATION_WARNINGS
 	}
 
 	template<typename FunctionPointerType, FunctionPointerType FunctionPointer>
+	void StaticFunctionPointerRetriever(void* DestPtr)
+	{
+		FunctionPointerType SourcePtr = FunctionPointer;
+		memcpy(DestPtr, &SourcePtr, sizeof(FunctionPointerType));
+	}
+
+	template<typename FunctionPointerType, FunctionPointerType FunctionPointer>
 	void MethodPointerRetriever(void* DestPtr)
 	{
 		FunctionPointerType SourcePtr = FunctionPointer;
@@ -199,7 +206,7 @@ PRAGMA_DISABLE_DEPRECATION_WARNINGS
 	constexpr FReflectedFunctionPointers GetReflectedFunctionPointers(ReturnType(*FunctionPtr)(ParamTypes...))
 	{
 		return FReflectedFunctionPointers{
-			(void*)FunctionPointer,
+			&StaticFunctionPointerRetriever<FunctionPointerType, FunctionPointer>,
 			&RedirectFunctionCallerThunk<FunctionPointerType, FunctionPointer, ReturnType, ParamTypes...>
 		};
 	}
@@ -208,7 +215,7 @@ PRAGMA_DISABLE_DEPRECATION_WARNINGS
 	constexpr FReflectedFunctionPointers GetReflectedFunctionPointers(ReturnType(ObjectType::*FunctionPtr)(ParamTypes...))
 	{
 		return FReflectedFunctionPointers{
-			(void*)&MethodPointerRetriever<FunctionPointerType, FunctionPointer>,
+			&MethodPointerRetriever<FunctionPointerType, FunctionPointer>,
 			&RedirectMethodCallerThunk<FunctionPointerType, FunctionPointer, ReturnType, ObjectType, ParamTypes...>
 		};
 	}
@@ -217,7 +224,7 @@ PRAGMA_DISABLE_DEPRECATION_WARNINGS
 	constexpr FReflectedFunctionPointers GetReflectedFunctionPointers(ReturnType(ObjectType::*FunctionPtr)(ParamTypes...) const)
 	{
 		return FReflectedFunctionPointers{
-			(void*)&MethodPointerRetriever<FunctionPointerType, FunctionPointer>,
+			&MethodPointerRetriever<FunctionPointerType, FunctionPointer>,
 			&RedirectMethodCallerThunk<FunctionPointerType, FunctionPointer, ReturnType, ObjectType, ParamTypes...>
 		};
 	}
@@ -226,7 +233,7 @@ PRAGMA_DISABLE_DEPRECATION_WARNINGS
 	constexpr FReflectedFunctionPointers GetReflectedFunctionPointers(ReturnType(ObjectType::*FunctionPtr)(ParamTypes...) const&)
 	{
 		return FReflectedFunctionPointers{
-			(void*)&MethodPointerRetriever<FunctionPointerType, FunctionPointer>,
+			&MethodPointerRetriever<FunctionPointerType, FunctionPointer>,
 			&RedirectMethodCallerThunk<FunctionPointerType, FunctionPointer, ReturnType, ObjectType, ParamTypes...>
 		};
 	}
