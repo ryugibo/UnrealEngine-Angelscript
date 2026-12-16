@@ -85,6 +85,8 @@ public sealed class ArchiveInstalledBuild : BuildCommand
 			-set:WithIOS=false
 			-set:WithTVOS=false
 			-set:WithMac=false
+			-set:WithWasm=true
+			-set:WithWasmWin64=true
 			-set:BuiltDirectory="{{ParentBuiltDir}}"
 			""".ReplaceLineEndings(" ");
 
