@@ -136,7 +136,7 @@ struct FASBindFunctionPointers
 	{
 		return FASBindFunctionPointers{
 			asSMethodPtr<sizeof(FunctionPtr)>::Convert(FunctionPtr),
-			(asFunctionCaller::MethodCallerPtr)&ASAutoCaller::RedirectMethodCallerRaw<ReturnType, ObjectType, ParamTypes...>
+			&ASAutoCaller::RedirectMethodCallerRaw<ReturnType, ObjectType, ParamTypes...>
 		};
 	}
 
@@ -145,7 +145,7 @@ struct FASBindFunctionPointers
 	{
 		return FASBindFunctionPointers{
 			asSMethodPtr<sizeof(FunctionPtr)>::Convert(FunctionPtr),
-			(asFunctionCaller::MethodCallerPtr)&ASAutoCaller::RedirectMethodCallerRaw<ReturnType, ObjectType, ParamTypes...>
+			&ASAutoCaller::RedirectMethodCallerRaw<ReturnType, ObjectType, ParamTypes...>
 		};
 	}
 
@@ -154,7 +154,7 @@ struct FASBindFunctionPointers
 	{
 		return FASBindFunctionPointers{
 			asSMethodPtr<sizeof(FunctionPtr)>::Convert(FunctionPtr),
-			(asFunctionCaller::MethodCallerPtr)&ASAutoCaller::RedirectMethodCallerRaw<ReturnType, ObjectType, ParamTypes...>
+			&ASAutoCaller::RedirectMethodCallerRaw<ReturnType, ObjectType, ParamTypes...>
 		};
 	}
 

@@ -27,12 +27,13 @@ struct FFrame;
 #define ERASE_METHOD_PTR(c,m,p,r) ASAutoCaller::GetReflectedFunctionPointers<decltype(static_cast<r(c::*)p>(&c::m)), static_cast<r(c::*)p>(&c::m)>(static_cast<r(c::*)p>(&c::m))
 #define ERASE_FUNCTION_PTR(f,p,r) ASAutoCaller::GetReflectedFunctionPointers<decltype(static_cast<r(*)p>(f)), static_cast<r(*)p>(f)>(static_cast<r(*)p>(f))
 
+class asCUnknownClass;
+
 namespace ASAutoCaller
 {
 PRAGMA_DISABLE_DEPRECATION_WARNINGS
 
-	class FFakeObject;
-	using TMethodPtr = void(FFakeObject::*)();
+	using TMethodPtr = void(::asCUnknownClass::*)();
 
 	template <typename T> struct TReferenceToPtr { typedef T Type; };
 	template <typename T> struct TReferenceToPtr<T& > { typedef T* Type; };
