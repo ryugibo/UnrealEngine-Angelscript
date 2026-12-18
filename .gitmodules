@@ -1,3 +1,6 @@
 [submodule "Engine/Plugins/EmmsUI"]
 	path = Engine/Plugins/EmmsUI
 	url = https://github.com/ryugibo/EmmsUI
+[submodule "Engine/Plugins/AngelscriptTemplates"]
+	path = Engine/Plugins/AngelscriptTemplates
+	url = https://github.com/ryugibo/AngelscriptTemplates
