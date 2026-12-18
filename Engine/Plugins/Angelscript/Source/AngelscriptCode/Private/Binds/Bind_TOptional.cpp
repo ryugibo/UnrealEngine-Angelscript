@@ -635,7 +635,7 @@ AS_FORCE_LINK const FAngelscriptBinds::FBind Bind_TOptional(FAngelscriptBinds::E
 			return false;
 
 		FAngelscriptTypeUsage InnerUsage = FAngelscriptTypeUsage::FromProperty(OptionalProp->GetValueProperty());
-		if (!InnerUsage.IsValid())
+		if (!InnerUsage.IsValid() || !InnerUsage.CanBeTemplateSubType())
 			return false;
 
 		Usage.Type = OptionalType;

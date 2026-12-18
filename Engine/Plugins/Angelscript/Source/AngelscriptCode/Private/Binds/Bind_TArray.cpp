@@ -1768,7 +1768,7 @@ AS_FORCE_LINK const FAngelscriptBinds::FBind Bind_TArray(FAngelscriptBinds::EOrd
 			return false;
 
 		FAngelscriptTypeUsage InnerUsage = FAngelscriptTypeUsage::FromProperty(ArrayProp->Inner);
-		if (!InnerUsage.IsValid())
+		if (!InnerUsage.IsValid() || !InnerUsage.CanBeTemplateSubType())
 			return false;
 
 		Usage.Type = ArrayType;

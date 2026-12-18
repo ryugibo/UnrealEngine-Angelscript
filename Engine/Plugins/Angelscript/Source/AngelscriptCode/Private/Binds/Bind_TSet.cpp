@@ -662,7 +662,7 @@ AS_FORCE_LINK const FAngelscriptBinds::FBind Bind_TSet((int32)FAngelscriptBinds:
 			return false;
 
 		FAngelscriptTypeUsage InnerUsage = FAngelscriptTypeUsage::FromProperty(SetProp->ElementProp);
-		if (!InnerUsage.IsValid())
+		if (!InnerUsage.IsValid() || !InnerUsage.CanBeTemplateSubType())
 			return false;
 
 		Usage.Type = SetType;

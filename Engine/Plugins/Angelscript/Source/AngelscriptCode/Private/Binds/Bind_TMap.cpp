@@ -1216,11 +1216,11 @@ AS_FORCE_LINK const FAngelscriptBinds::FBind Bind_TMap((int)FAngelscriptBinds::E
 			return false;
 
 		FAngelscriptTypeUsage KeyType = FAngelscriptTypeUsage::FromProperty(MapProp->KeyProp);
-		if (!KeyType.IsValid())
+		if (!KeyType.IsValid() || !KeyType.CanBeTemplateSubType())
 			return false;
 
 		FAngelscriptTypeUsage ValueType = FAngelscriptTypeUsage::FromProperty(MapProp->ValueProp);
-		if (!ValueType.IsValid())
+		if (!ValueType.IsValid() || !ValueType.CanBeTemplateSubType())
 			return false;
 
 		Usage.Type = MapType;
